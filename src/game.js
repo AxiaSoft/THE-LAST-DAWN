@@ -298,8 +298,15 @@ export class Game {
       }
     }
     if (k === "sacrifice") {
-      for (const [i, n] of ["Nika", "Sami", "Leila", "Navid"].entries())
-        this.cast.place(n, [4 + i * 0.63, 0.03, 22.7]);
+      const gathering = {
+        Nika: [3.6, 0.03, 22.3],
+        Sami: [4.8, 0.03, 21.5],
+        Leila: [5.8, 0.03, 22.8],
+        Navid: [6.8, 0.03, 21.7],
+      };
+      for (const [n, p] of Object.entries(gathering)) this.cast.place(n, p);
+      const focus = new T.Vector3(5.15, 0, 22.1);
+      for (const n of Object.keys(gathering)) this.cast.people[n].face(focus);
     }
   }
   stageCoda() {
@@ -312,10 +319,10 @@ export class Game {
       },
       deal: {
         Kiarash: [3, 9.03, -6.5],
-        Leila: [-10, 0.04, 19],
-        Navid: [-11, 0.04, 19],
-        Nika: [-12, 0.04, 19],
-        Sami: [-13, 0.04, 19],
+        Leila: [-10.7, 0.04, 18.2],
+        Navid: [-9.1, 0.04, 19.7],
+        Nika: [-11.4, 0.04, 20.1],
+        Sami: [-8.4, 0.04, 17.9],
       },
       sacrifice: {
         Sami: [2, 0.04, 22.7],
@@ -375,6 +382,41 @@ export class Game {
         `<p>${fa ? "با نزدیک شدن به درخشش کهربایی، E را بزن. وسایل جامانده تا پیش از دادن پاسخ نهایی قابل بازیابی‌اند." : "Press E near amber glints. All missing evidence can be recovered before answering Kiarash."}</p>`,
       [[fa ? "بازگشت" : "Back", back]],
       back,
+    );
+  }
+  fallIntro() {
+    const kiarash = this.cast.people.Kiarash;
+    const navid = this.cast.people.Navid;
+    if (!kiarash.root.visible || !navid.root.visible) return;
+    this.s.fallIntroSeen = true;
+    this.save();
+    this.input.release();
+    const towardNavid = navid.root.position.clone().sub(kiarash.root.position).setY(0).normalize();
+    kiarash.face(navid.root.position);
+    navid.face(kiarash.root.position);
+    kiarash.swing = 0.42;
+    kiarash.side = 1;
+    navid.recoil = 0.5;
+    navid.root.position.addScaledVector(towardNavid, 0.22);
+    navid.model.rotation.z = -0.46;
+    const focus = kiarash.root.position.clone().lerp(navid.root.position, 0.5);
+    focus.y = 1.05;
+    const cameraEnd = focus.clone().add(new T.Vector3(3.4, 2.1, 4.4));
+    audio.burst(0.18, 620, 0.28);
+    const fa = settings.language === "fa";
+    this.movie(
+      fa
+        ? "کیارش به نوید ضربه می‌زند. نوید نقش زمین می‌شود و کیارش به‌سمت آرمان برمی‌گردد."
+        : "Kiarash strikes Navid. Navid falls, and Kiarash turns to attack Arman.",
+      3.1,
+      () => {
+        navid.model.rotation.z = -1.15;
+        kiarash.face(this.player.root.position);
+        this.combat.recovery = 0;
+        this.play();
+      },
+      cameraEnd,
+      focus,
     );
   }
   play() {
@@ -729,8 +771,15 @@ export class Game {
         } else if (k === "fall") {
           this.film(["naviddies", "hold"], step);
         } else if (k === "deal") {
-          for (let [i, n] of ["Leila", "Navid", "Nika", "Sami"].entries())
-            this.cast.place(n, [1.2 + i * 0.72, 0.04, 20.5]);
+          const family = {
+            Leila: [0.8, 0.04, 20.1],
+            Navid: [2.2, 0.04, 21.5],
+            Nika: [3.1, 0.04, 19.9],
+            Sami: [0.9, 0.04, 22.1],
+          };
+          for (const [n, p] of Object.entries(family)) this.cast.place(n, p);
+          const focus = new T.Vector3(1.8, 0, 20.8);
+          for (const n of Object.keys(family)) this.cast.people[n].face(focus);
           this.film(["pass"], step);
         } else {
           this.film(["goodbye", "scream", "hero"], () => {
@@ -920,6 +969,16 @@ export class Game {
     this.last = now;
     if (!this.s || this.mode === "home" || document.hidden) return;
     this.time += dt;
+    if (
+      this.mode === "play" &&
+      this.s.chapter === 4 &&
+      this.s.decision === "fall" &&
+      !this.s.fallIntroSeen &&
+      !this.combat.defeated &&
+      this.combat.opponent?.root.visible &&
+      this.player.root.position.distanceTo(this.combat.opponent.root.position) < 8.5
+    )
+      this.fallIntro();
     const active = !["paused", "failed", "chapter", "ending"].includes(
       this.mode,
     );
