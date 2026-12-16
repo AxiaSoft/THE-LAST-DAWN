@@ -1243,4 +1243,4 @@ body:not(.touchgame) #touch,
   font-size: 14px;
 }
 
-#film.remember::before{content:"";position:absolute;inset:11% 25% 23%;background:url('/assets/roya.jpg') center/contain no-repeat;filter:sepia(.25);pointer-events:none}#film.remember span{z-index:2}
+#film .memory-portrait{display:none;position:absolute;inset:11% 25% 23%;z-index:1;background:url('/assets/roya.jpg') center/contain no-repeat;filter:sepia(.18);pointer-events:none}#film.remember .memory-portrait{display:block}#film.remember span{position:relative;z-index:2}
