@@ -1,10 +1,10 @@
 import * as T from "three";
 import { Actor } from "./animation.js";
 const slots = {
-  Leila: [0.15, 0],
-  Navid: [0, 0],
-  Nika: [-0.68, 0.9],
-  Sami: [0.72, 1.7],
+  Leila: [-1.15, 0.15],
+  Navid: [1.15, 0.35],
+  Nika: [-0.7, 1.5],
+  Sami: [0.9, 1.7],
 };
 export class Cast {
   constructor(scene) {
@@ -46,10 +46,10 @@ export class Cast {
       { Leila: [-8, 0.04, 16], Navid: [21, 0.04, 5] },
       { Leila: [22, 0.04, 5], Navid: [-16, 0.04, 17] },
       {
-        Leila: [-20, 0.04, 18],
-        Navid: [-17, 0.04, 17],
-        Nika: [-18, 0.04, 18.5],
-        Sami: [-19, 0.04, 19],
+        Leila: [-20.7, 0.04, 19.2],
+        Navid: [-17.4, 0.04, 16.8],
+        Nika: [-19.4, 0.04, 20.1],
+        Sami: [-16.3, 0.04, 18.9],
         Kiarash: [-21, 0.04, 17.6],
       },
       {
@@ -62,6 +62,11 @@ export class Cast {
       {},
     ];
     for (const [n, p] of Object.entries(sets[s.chapter])) this.place(n, p);
+    if (s.chapter === 3) {
+      const gathering = new T.Vector3(-18.8, 0, 18.5);
+      for (const name of ["Leila", "Navid", "Nika", "Sami", "Kiarash"])
+        this.people[name].face(gathering);
+    }
     if (s.chapter === 0 && s.step > 0) this.arrive();
     if ((s.chapter === 1 && s.step === 2) || s.chapter === 2)
       this.follow = "Leila";
@@ -96,8 +101,12 @@ export class Cast {
       if (follow) {
         let desired = target.clone();
         const [sx, back] = slots[name];
-        desired.x += sx;
-        const gap = 1.3 + back;
+        const yaw = player.root.rotation.y;
+        const right = new T.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+        const forward = new T.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
+        desired.addScaledVector(right, sx);
+        desired.addScaledVector(forward, -(1.3 + back));
+        const gap = Math.hypot(sx, 1.3 + back);
         const d = p.distanceTo(desired);
         a.following = a.following ? d > gap : d > gap + 0.45;
         const speed = a.following
