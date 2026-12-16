@@ -951,6 +951,8 @@ body:not(.touchgame) #touch,
 .touchgame #touchActions {
   right: max(16px, env(safe-area-inset-right));
   gap: 8px;
+  touch-action: none;
+  pointer-events: none;
 }
 #touchActions button {
   pointer-events: auto;
@@ -968,6 +970,27 @@ body:not(.touchgame) #touch,
 #fullscreenToggle {
   font-size: 25px !important;
   color: #e5d1b1;
+}
+.touchgame .pausebtn {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 9;
+  width: 36px;
+  height: 36px;
+}
+.touchgame .fullscreenbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: calc(max(16px, env(safe-area-inset-right)) + 44px);
+  z-index: 9;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 4px;
 }
 .touchgame:fullscreen,
 .touchgame:fullscreen body {

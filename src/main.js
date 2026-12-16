@@ -15,13 +15,26 @@ ui.relaunch = (lite) => {
   else u.searchParams.delete("mode");
   location.replace(u.href);
 };
+const lockLandscape = async () => {
+  try {
+    if (document.fullscreenElement && screen.orientation?.lock)
+      await screen.orientation.lock("landscape");
+  } catch {
+    // Orientation locking is unavailable or denied on some mobile browsers.
+  }
+};
 const requestFullscreen = () => {
   if (!matchMedia("(pointer: coarse)").matches || document.fullscreenElement) return;
-  const enter = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+  const root = document.documentElement;
+  const enter = root.requestFullscreen || root.webkitRequestFullscreen;
   try {
-    const result = enter?.call(document.documentElement, { navigationUI: "hide" });
-    result?.catch?.(() => {});
-  } catch {}
+    const result = enter?.call(root, { navigationUI: "hide" });
+    Promise.resolve(result).then(lockLandscape).catch(() => {});
+  } catch {
+    try {
+      Promise.resolve(enter?.call(root)).then(lockLandscape).catch(() => {});
+    } catch {}
+  }
 };
 ui.onStart = async (resume) => {
   if (busy) return;

@@ -175,13 +175,22 @@ export class Input {
     };
     document.querySelector("#fullscreenToggle").onclick = async () => {
       try {
-        if (document.fullscreenElement) await document.exitFullscreen();
-        else {
-          const enter = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
-          await enter?.call(document.documentElement, { navigationUI: "hide" });
+        if (document.fullscreenElement) {
+          await document.exitFullscreen();
+          screen.orientation?.unlock?.();
+        } else {
+          const root = document.documentElement;
+          const enter = root.requestFullscreen || root.webkitRequestFullscreen;
+          try {
+            await enter?.call(root, { navigationUI: "hide" });
+          } catch {
+            await enter?.call(root);
+          }
+          if (document.fullscreenElement && screen.orientation?.lock)
+            await screen.orientation.lock("landscape");
         }
       } catch {
-        // Some mobile browsers only allow fullscreen from the browser's own UI.
+        // Some mobile browsers only allow fullscreen or orientation changes from browser UI.
       }
     };
   }
