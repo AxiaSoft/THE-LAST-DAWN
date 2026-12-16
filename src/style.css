@@ -115,17 +115,24 @@ header {
   gap: 10px;
   align-items: center;
 }
-.studio svg {
-  width: 35px;
-  height: 38px;
+.studio img {
+  display: block;
+  width: clamp(150px, 18vw, 250px);
+  height: auto;
+  object-fit: contain;
 }
-.studio > span {
-  font: bold 18px/0.82 Barlow;
-  letter-spacing: 3.4px;
+.credits-logo {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 20px;
+  padding: 12px;
+  background: #050505;
 }
-.studio small {
-  font: 9px/1 Mono;
-  letter-spacing: 3.7px;
+.credits-logo img {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+  object-fit: contain;
 }
 .sound {
   display: flex;

@@ -1,4 +1,19 @@
+const githubPagesBase = "/THE-LAST-DAWN/";
+
 export default {
+  base: githubPagesBase,
+  plugins: [
+    {
+      name: "github-pages-public-asset-paths",
+      enforce: "pre",
+      transform(code, id) {
+        if (!id.includes("/src/") || !id.endsWith(".js")) return null;
+        return code
+          .replace(/([\"'])\/assets\//g, (_match, quote) => `import.meta.env.BASE_URL + ${quote}assets/`)
+          .replace(/`\/assets\//g, "`${import.meta.env.BASE_URL}assets/");
+      },
+    },
+  ],
   server: { host: "0.0.0.0", allowedHosts: true },
   optimizeDeps: {
     include: [
