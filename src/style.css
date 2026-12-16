@@ -118,7 +118,7 @@ header {
 }
 .studio img {
   display: block;
-  width: clamp(150px, 18vw, 250px);
+  width: clamp(112px, 12vw, 178px);
   height: auto;
   object-fit: contain;
 }
@@ -131,7 +131,7 @@ header {
 }
 .credits-logo img {
   display: block;
-  width: min(100%, 420px);
+  width: min(100%, 300px);
   height: auto;
   object-fit: contain;
 }
@@ -549,7 +549,7 @@ kbd {
   margin: 0 auto 40px;
 }
 .loading-brand img {
-  width: min(310px, 75vw);
+  width: min(240px, 62vw);
   height: auto;
 }
 .preloading #panel h2 {
