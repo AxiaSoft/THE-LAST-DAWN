@@ -199,7 +199,7 @@ class Soundtrack {
       const el = new Audio();
       el.loop = true;
       el.preload = "none";
-      el.src = "/audio/" + tracks[this.cue];
+      el.src = import.meta.env.BASE_URL + "audio/" + tracks[this.cue];
       const gain = this.ctx.createGain();
       gain.gain.value = 0;
       this.ctx.createMediaElementSource(el).connect(gain).connect(this.out);

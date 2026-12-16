@@ -294,7 +294,10 @@ export class UI {
     this.show(
       "CAMPAIGN / LOADING",
       "The Last Dawn",
-      `<p>${label}</p><div class="loadbar"><i style="width:${p}%"></i></div><p class="smallcaps">${p}%</p>${!this.bootSafe ? '<button type="button" class="safe-start" id="safestart">اجرای سبک · Compatibility mode</button>' : ""}`,
+      `<div class="loading-brand"><img src="${import.meta.env.BASE_URL}assets/axiasoft-gs-logo.png" alt="AxiaSoft GS Game Studio"></div><p class="loading-status" role="status" aria-live="polite">${label}</p><div class="loadbar" role="progressbar" aria-label="Game loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div><p class="smallcaps loading-percent">${p}%</p>${!this.bootSafe ? '<button type="button" class="safe-start" id="safestart">اجرای سبک · Compatibility mode</button>' : ""}`,
+      [],
+      null,
+      "preloading",
     );
     const safe = document.querySelector("#safestart");
     if (safe) safe.onclick = () => this.relaunch?.(true);
