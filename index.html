@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#171915" />
     <title>The Last Dawn — A Cinematic Story Game</title>
     <link
@@ -75,15 +75,14 @@
         <span>Pause</span>
       </div>
       <div id="encounter" hidden><span>PATROL</span><i></i></div>
-      <div id="touchActions">
+      <div id="touchActions" aria-label="Touch controls">
         <button data-k=" ">↥</button><button data-k="c">⌄</button
         ><button id="touchfight">✦</button>
+        <button id="fullscreenToggle" type="button" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
       </div>
-      <div id="touch">
-        <button data-k="w">↑</button>
-        <div>
-          <button data-k="a">←</button><button data-k="s">↓</button
-          ><button data-k="d">→</button>
+      <div id="touch" aria-label="Movement joystick">
+        <div id="joystick" role="application" aria-label="Virtual movement joystick">
+          <div class="joystick-ring"><div id="joystickKnob"></div></div>
         </div>
       </div>
     </div>
