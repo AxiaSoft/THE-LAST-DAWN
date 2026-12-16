@@ -120,6 +120,46 @@ export class Input {
       }
     });
     canvas.onpointercancel = canvas.onpointerup = () => (this.drag = null);
+    const joystick = document.querySelector("#joystick");
+    const knob = document.querySelector("#joystickKnob");
+    let joystickPointer = null;
+    const releaseJoystick = () => {
+      joystickPointer = null;
+      joystick?.classList.remove("active");
+      if (knob) knob.style.transform = "translate(0, 0)";
+      for (const key of ["w", "a", "s", "d"]) g.player.keys.delete(key);
+    };
+    const moveJoystick = (e) => {
+      if (joystickPointer !== e.pointerId) return;
+      e.preventDefault();
+      const rect = joystick.getBoundingClientRect();
+      const radius = rect.width * 0.34;
+      const dx = e.clientX - (rect.left + rect.width / 2);
+      const dy = e.clientY - (rect.top + rect.height / 2);
+      const length = Math.hypot(dx, dy) || 1;
+      const scale = Math.min(1, radius / length);
+      const x = dx * scale;
+      const y = dy * scale;
+      knob.style.transform = `translate(${x}px, ${y}px)`;
+      const nx = x / radius;
+      const ny = y / radius;
+      for (const [key, on] of [["a", nx < -0.28], ["d", nx > 0.28], ["w", ny < -0.28], ["s", ny > 0.28]]) {
+        if (on) g.player.keys.add(key);
+        else g.player.keys.delete(key);
+      }
+    };
+    joystick?.addEventListener("pointerdown", (e) => {
+      if (g.mode !== "play") return;
+      e.preventDefault();
+      joystickPointer = e.pointerId;
+      joystick.classList.add("active");
+      joystick.setPointerCapture(e.pointerId);
+      moveJoystick(e);
+    });
+    joystick?.addEventListener("pointermove", moveJoystick);
+    joystick?.addEventListener("pointerup", releaseJoystick);
+    joystick?.addEventListener("pointercancel", releaseJoystick);
+    joystick?.addEventListener("lostpointercapture", releaseJoystick);
     for (const b of document.querySelectorAll("[data-k]")) {
       b.onpointerdown = (e) => {
         if (g.mode !== "play") return;
@@ -132,6 +172,17 @@ export class Input {
     }
     document.querySelector("#touchfight").onclick = () => {
       if (!g.exchange.shoot()) g.combat.evade();
+    };
+    document.querySelector("#fullscreenToggle").onclick = async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else {
+          const enter = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+          await enter?.call(document.documentElement, { navigationUI: "hide" });
+        }
+      } catch {
+        // Some mobile browsers only allow fullscreen from the browser's own UI.
+      }
     };
   }
   device(t) {

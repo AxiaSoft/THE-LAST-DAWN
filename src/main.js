@@ -15,8 +15,17 @@ ui.relaunch = (lite) => {
   else u.searchParams.delete("mode");
   location.replace(u.href);
 };
+const requestFullscreen = () => {
+  if (!matchMedia("(pointer: coarse)").matches || document.fullscreenElement) return;
+  const enter = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+  try {
+    const result = enter?.call(document.documentElement, { navigationUI: "hide" });
+    result?.catch?.(() => {});
+  } catch {}
+};
 ui.onStart = async (resume) => {
   if (busy) return;
+  requestFullscreen();
   busy = true;
   resuming = resume;
   let partial;
