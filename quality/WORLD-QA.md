@@ -1,0 +1,22 @@
+# The Last Dawn 5.0 — South Works acceptance record
+
+**Scope:** the shipping interactive campaign, not a showcase level. Story coordinates and checkpoint IDs are intentionally retained so the dialogue, objective and save systems still refer to valid physical places. Previous environment generators are not drawn over the new scene. Farhad's frozen actor factory is instantiated in isolation; its retired set and invisible colliders do not enter the live physics world.
+
+## Protection
+`preservation/environment-lock.sha256` records 176 pre-edit fingerprints: the cast GLBs and animation clips; Arman, Leila, Navid, Nika, Sami, Farhad, Roya, Kiarash, officer and patrol dependencies; costumes and attachments; model generators, talking/locomotion and controller scripts, portable doubles, portraits and bilingual Dawn voice files. `sha256sum --check --quiet preservation/environment-lock.sha256` passes in the populated source tree. Environment lighting changes how a surface is illuminated, not its source skin or costume. Leila's home-coda mark was moved forward out of the new photo wall.
+
+## Survey and collision
+- 2,483 authored static parts checked before batching. All bounds finite. The support-assembly pass tests connectivity of expanded bounds back to grounded structures (6.6 cm allowance for small brackets and scan tolerances). No detached component flags remain. This is a broad-phase check, not a claim that every triangle pair is disjoint: bonded masonry, flashings, bolted joints and framing have intentional contact.
+- 499 authored solid volumes across phase layers, plus moving leaf/carriage volumes and custom slope/terrain geometry. Inactive phase furniture leaves the collision world. Each full-resolution and portable ground query uses the same surveyed dimensions. Rail heightfield and ramp recipes live in `src/district/earth.js` and `src/world.js`.
+- 11 cast/spawn configurations checked, including all four aftermaths. No tested actor origin was below its supporting surface or within the tested capsule-clearance margin of a solid prop.
+- 25 objective/branch states flood-tested on a 0.5 m navigation grid, expanded by 0.30 m capsule radius. Every primary target and visible clue had a reachable interaction point. Actual through-campaign movement is tested separately; the grid check alone is not a movement simulation.
+- 16 physical probes on **each** controller: street, opening/closing a door, wall, workbench, stairs, incline, downhill, before/after removing the loose boards, quarry bank, before/after train departure, closed/open pump-chamber exit, garden path. Numeric endpoints are in `survey-Rapier.json` and `survey-portable.json`.
+- Representative results: Rapier feet at **0.865 m** on the 0.84 m dock (controller contact offset); portable **0.840 m**. Closed relay leaf stops the capsule at z≈8.89; open leaf permits z=11.60. Stopped carriage blocks the crossing; departed carriage no longer blocks the old track section.
+
+## Play and inspection
+The full six-chapter route was exercised through the street battle, evidence pickups, escort, broadcast and garden coda. The branch-focused suite separately enacted fall/deal/sacrifice/truth. Wall/door cover and first-person to third-person recovery were exercised on CPU canvas and WebGL. Actual rendered cameras were reviewed at the signal office, pump chamber, relay, street, station, photo wall and orchard. `views.html` contains in-engine location photographs, not assets used to simulate gameplay.
+
+Corrections from testing included increasing stair tread depth and tuning autostep clearance, mounting formerly unsupported pipework and signs, separating the home poster and memorial area, correcting collectible support heights, and reducing texture upload and queued-draw pressure on software WebGL. Hardware WebGL retains the larger PBR maps; software profiles load smaller colour maps. Scenes use spatial material batches, repeated geometry instances, frustum rejection, conservative wall occlusion and distance rejection for small trim. No hardware FPS guarantee is inferred from headless software-driver tests.
+
+## Repeat
+With the Vite server running, `node tests/district-audit.mjs`, `PORTABLE=1 node tests/district-audit.mjs`, `node tests/district-routes.mjs`, `node tests/district-views.mjs`, `node tests/dawn-run.mjs`, `node tests/dawn-branches.mjs`, `GPU=1 node tests/cover-view.mjs`. The support/route probes and visual review cover the authored configurations; they do not prove absence of every possible camera or collision glitch on every device.

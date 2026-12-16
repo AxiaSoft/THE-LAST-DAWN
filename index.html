@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#171915" />
+    <title>The Last Dawn — A Cinematic Story Game</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='5' fill='%23242822'/%3E%3Cpath d='M6 12h28v18H6z M6 12l14 11 14-11' fill='none' stroke='%23ce9b6b' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="stage"></div>
+    <div id="cover"></div>
+    <div id="shade"></div>
+    <div id="dust"></div>
+    <div id="home">
+      <header>
+        <div class="studio">
+          <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <path
+              d="M5 31 20 5h7L12 31zM18 33l8-14 11 19H6l3-5z"
+              fill="currentColor"
+            /></svg
+          ><span>AXIASOFT<br /><small>GS · STUDIO</small></span>
+        </div>
+        <button class="sound" id="sound" aria-label="Toggle sound">
+          <span class="wave"><i></i><i></i><i></i><i></i><i></i></span
+          ><span id="soundText">AUDIO ON</span>
+        </button>
+      </header>
+      <main class="menu">
+        <div class="eyebrow"><i></i> A CINEMATIC STORY GAME</div>
+        <h1>THE LAST<br />DAWN<span>.</span></h1>
+        <p class="tagline">
+          آخرین طلوع &nbsp; / &nbsp; THE SOUTH DISTRICT, YEAR THREE
+        </p>
+        <nav id="menunav"></nav>
+      </main>
+      <button id="campaign" class="chaptercard">
+        <span class="cardlabel"
+          ><span class="tinyline"></span>STORY CAMPAIGN</span
+        ><span class="chaptermeta">CHAPTER <b id="cn">01</b> <em>/ 06</em></span
+        ><span class="chaptername" id="ct">The South District</span
+        ><span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+      <footer>
+        <div class="footleft">
+          <span class="statusdot"></span> SYSTEM ONLINE
+          <span class="divider"></span><span class="version">BUILD 5.0.0</span>
+        </div>
+        <div class="footright">
+          <kbd>↑</kbd><kbd>↓</kbd><span>Navigate</span><kbd>↵</kbd
+          ><span>Select</span>
+        </div>
+      </footer>
+    </div>
+    <div id="hud" hidden>
+      <div id="missionbox">
+        <div class="eyebrow" id="chapnum"></div>
+        <h2 id="chaptitle"></h2>
+        <div id="objective"></div>
+      </div>
+      <button class="pausebtn" id="pausebtn" aria-label="Pause game">Ⅱ</button>
+      <div id="marker">
+        <div class="diamond"></div>
+        <span></span>
+      </div>
+      <div class="playerstat">
+        <span>ARMAN</span>
+        <div class="hp"><i></i></div>
+      </div>
+      <div id="crosshair" hidden><i></i><i></i><i></i><i></i></div>
+      <div id="weaponhud" hidden><span></span><b></b></div>
+      <div id="prompt"></div>
+      <div class="gamekeys">
+        WASD <span>Move</span> &nbsp; E <span>Interact</span> &nbsp; ESC
+        <span>Pause</span>
+      </div>
+      <div id="encounter" hidden><span>PATROL</span><i></i></div>
+      <div id="touchActions">
+        <button data-k=" ">↥</button><button data-k="c">⌄</button
+        ><button id="touchfight">✦</button>
+      </div>
+      <div id="touch">
+        <button data-k="w">↑</button>
+        <div>
+          <button data-k="a">←</button><button data-k="s">↓</button
+          ><button data-k="d">→</button>
+        </div>
+      </div>
+    </div>
+    <div id="film" hidden>
+      <div class="filmlabel"><small></small><strong></strong></div>
+      <span></span
+      ><button id="filmskip" type="button" aria-label="Skip shot">
+        SKIP SHOT ↵
+      </button>
+    </div>
+    <div id="damage"></div>
+    <div id="toast"></div>
+    <div id="overlay" hidden>
+      <section id="panel" role="dialog" aria-modal="true"></section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

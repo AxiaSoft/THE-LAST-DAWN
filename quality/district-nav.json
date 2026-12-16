@@ -1,0 +1,352 @@
+[
+  {
+    "chapter": 1,
+    "step": 1,
+    "route": "",
+    "distances": [
+      0.1,
+      0.6
+    ],
+    "targets": [
+      "Answer the knock at the cellar door",
+      "doll"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 1,
+    "step": 2,
+    "route": "",
+    "distances": [
+      0.22,
+      0.6
+    ],
+    "targets": [
+      "Sit beside Nika",
+      "doll"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 1,
+    "step": 3,
+    "route": "",
+    "distances": [
+      0,
+      0.6
+    ],
+    "targets": [
+      "Check the cellar before leaving with Leila",
+      "doll"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 2,
+    "step": 1,
+    "route": "",
+    "distances": [
+      0,
+      1
+    ],
+    "targets": [
+      "Find the clinic box and ration bread",
+      "photo"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 2,
+    "step": 2,
+    "route": "",
+    "distances": [
+      0,
+      1
+    ],
+    "targets": [
+      "Divide the medicine with Leila",
+      "photo"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 2,
+    "step": 3,
+    "route": "",
+    "distances": [
+      0.2,
+      1
+    ],
+    "targets": [
+      "Tune the abandoned military receiver",
+      "photo"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 3,
+    "step": 1,
+    "route": "",
+    "distances": [
+      0.16,
+      0.5
+    ],
+    "targets": [
+      "Collect the sidearm from the depot case",
+      "manifest"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 3,
+    "step": 2,
+    "route": "",
+    "distances": [
+      0.2,
+      0.5
+    ],
+    "targets": [
+      "Hold the archive street against the commander’s patrols",
+      "manifest"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 3,
+    "step": 3,
+    "route": "",
+    "distances": [
+      0.45,
+      0.5
+    ],
+    "targets": [
+      "Recover the signed platform order",
+      "manifest"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 3,
+    "step": 4,
+    "route": "",
+    "distances": [
+      0,
+      0.5
+    ],
+    "targets": [
+      "Ask Navid about his stamp",
+      "manifest"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 4,
+    "step": 1,
+    "route": "",
+    "distances": [
+      0.1,
+      0.6
+    ],
+    "targets": [
+      "Meet Kiarash at the command checkpoint",
+      "carbon"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 4,
+    "step": 2,
+    "route": "",
+    "distances": [
+      0,
+      0.6
+    ],
+    "targets": [
+      "Find Sami by the platform",
+      "carbon"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 4,
+    "step": 3,
+    "route": "",
+    "distances": [
+      0.1,
+      0.6
+    ],
+    "targets": [
+      "Lead Leila and the children to the waiting room",
+      "carbon"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 5,
+    "step": 1,
+    "route": "fall",
+    "distances": [
+      0,
+      0.9,
+      1,
+      0.5,
+      0.6
+    ],
+    "targets": [
+      "Hear Kiarash’s terms; check the evidence first",
+      "doll",
+      "photo",
+      "manifest",
+      "carbon"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 5,
+    "step": 2,
+    "route": "fall",
+    "distances": [
+      0.1
+    ],
+    "targets": [
+      "Take command of the checkpoint"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 5,
+    "step": 1,
+    "route": "deal",
+    "distances": [
+      0,
+      0.9,
+      1,
+      0.5,
+      0.6
+    ],
+    "targets": [
+      "Hear Kiarash’s terms; check the evidence first",
+      "doll",
+      "photo",
+      "manifest",
+      "carbon"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 5,
+    "step": 2,
+    "route": "deal",
+    "distances": [
+      0.2
+    ],
+    "targets": [
+      "Hand the file through the border window"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 5,
+    "step": 1,
+    "route": "sacrifice",
+    "distances": [
+      0,
+      0.9,
+      1,
+      0.5,
+      0.6
+    ],
+    "targets": [
+      "Hear Kiarash’s terms; check the evidence first",
+      "doll",
+      "photo",
+      "manifest",
+      "carbon"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 5,
+    "step": 2,
+    "route": "sacrifice",
+    "distances": [
+      0
+    ],
+    "targets": [
+      "Hold the platform release while the train leaves"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 5,
+    "step": 1,
+    "route": "truth",
+    "distances": [
+      0
+    ],
+    "targets": [
+      "Hear Kiarash’s terms; check the evidence first"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 5,
+    "step": 2,
+    "route": "truth",
+    "distances": [
+      0.1
+    ],
+    "targets": [
+      "Put the evidence on the public channel"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 6,
+    "step": 1,
+    "route": "fall",
+    "distances": [
+      0
+    ],
+    "targets": [
+      "Hang Navid’s picture beside Roya’s"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 6,
+    "step": 1,
+    "route": "deal",
+    "distances": [
+      0.2
+    ],
+    "targets": [
+      "Pass the final checkpoint"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 6,
+    "step": 1,
+    "route": "sacrifice",
+    "distances": [
+      0.2
+    ],
+    "targets": [
+      "Place Arman’s photograph beside Roya’s"
+    ],
+    "reachable": true
+  },
+  {
+    "chapter": 6,
+    "step": 1,
+    "route": "truth",
+    "distances": [
+      0
+    ],
+    "targets": [
+      "Join the children in the garden"
+    ],
+    "reachable": true
+  }
+]
