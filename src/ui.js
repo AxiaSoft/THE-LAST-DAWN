@@ -265,7 +265,7 @@ export class UI {
     this.show(
       "AXIASOFT GS / PRODUCTION NOTES",
       "Credits",
-      '<div class="maker" dir="rtl">ساخته شده توسط <b dir="ltr">AxiaSoft GS</b></div><p><i>The Last Dawn</i> · آخرین طلوع</p><div class="control">Game engine <small>Three.js · WebGL 2</small></div><div class="control">Physics <small>Rapier</small></div><div class="control">Character assets <small>Ready Player Me · Mixamo</small></div><div class="control">Sunset environment <small>Qwantani Sunset · Poly Haven</small></div><div class="control">Soundtrack <small>Fourteen original cues · chamber ensemble</small></div><p>Persian and English performances are pre-rendered with separate character voices. Headphones recommended.</p>',
+      '<div class="credits-logo"><img src="/assets/axiasoft-gs-logo.png" alt="AxiaSoft GS Game Studio"></div><div class="maker" dir="rtl">ساخته شده توسط <b dir="ltr">AxiaSoft GS</b></div><p><i>The Last Dawn</i> · آخرین طلوع</p><div class="control">Game engine <small>Three.js · WebGL 2</small></div><div class="control">Physics <small>Rapier</small></div><div class="control">Character assets <small>Ready Player Me · Mixamo</small></div><div class="control">Sunset environment <small>Qwantani Sunset · Poly Haven</small></div><div class="control">Soundtrack <small>Fourteen original cues · chamber ensemble</small></div><p>Persian and English performances are pre-rendered with separate character voices. Headphones recommended.</p>',
       [["Back to menu", () => this.hide()]],
       () => this.hide(),
     );
