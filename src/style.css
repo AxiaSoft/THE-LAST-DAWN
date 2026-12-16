@@ -1178,7 +1178,8 @@ body:not(.touchgame) #touch,
   .touchgame #overlay.dialog {
     align-items: flex-end;
     padding: 8px max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left));
-    background: linear-gradient(0deg, #0b0f0bd9 0%, #0b0f0b72 72%, transparent 100%);
+    background: transparent;
+    backdrop-filter: none;
   }
   .touchgame .dialog #panel {
     width: 100%;
