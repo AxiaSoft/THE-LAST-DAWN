@@ -9,7 +9,7 @@ export default {
       transform(code, id) {
         if (!id.includes("/src/") || !id.endsWith(".js")) return null;
         return code
-          .replace(/([\"'])\/assets\//g, (_match, quote) => `import.meta.env.BASE_URL + ${quote}assets/`)
+          .replace(/([\"'])\/(assets|audio)\//g, (_match, quote, folder) => `import.meta.env.BASE_URL + ${quote}${folder}/`)
           .replace(/`\/assets\//g, "`${import.meta.env.BASE_URL}assets/");
       },
     },
